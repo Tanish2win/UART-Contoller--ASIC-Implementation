@@ -1,0 +1,12 @@
+# Generic Yosys synthesis script.
+# For technology mapping, use the OpenROAD-flow-scripts Sky130HD platform.
+read_verilog -sv rtl/uart_controller.v
+hierarchy -check -top uart_controller
+proc
+opt
+check
+synth -top uart_controller
+check
+stat
+write_verilog -noattr reports/uart_controller_synth.v
+write_json reports/uart_controller_synth.json
